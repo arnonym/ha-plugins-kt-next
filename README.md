@@ -21,15 +21,15 @@ expected to keep working unmodified against this port.
 
 ## Installation
 
-[![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Farnonym%2Fha-plugins-kt)
+[![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Farnonym%2Fha-plugins-kt-next)
 
 This app is for the Home Assistant OS or supervised installation methods mentioned in
 https://www.home-assistant.io/installation/. With that in place you can install this third-party plug-in like described in
 https://www.home-assistant.io/common-tasks/os#installing-a-third-party-app-repository. The repository URL is
-`https://github.com/arnonym/ha-plugins-kt`.
+`https://github.com/arnonym/ha-plugins-kt-next`.
 
 > **Note:**
-> This add-on's slug is `ha-sip-kt` (distinct from the production `ha-sip` add-on), so it
+> This add-on's slug is `ha-sip-kt-next` (distinct from the production `ha-sip` add-on), so it
 > can be installed side by side with the Python version for comparison. If you enable both
 > at once, make sure they don't share the same SIP account/port. See
 > [Testing this Kotlin port in Home Assistant](#testing-this-kotlin-port-in-home-assistant).
@@ -168,10 +168,10 @@ webhook:
 ## Usage
 
 > **Note:**
-> All examples below use `9cd97bc4_ha-sip-kt` as a placeholder for the `addon:` field. Look
+> All examples below use `d3c2308f_ha-sip-kt-next` as a placeholder for the `addon:` field. Look
 > up the real value in Home Assistant under Settings → Add-ons → ha-sip (Kotlin) →
 > Info, or Developer Tools → Actions (search for `hassio.addon_stdin` and check the
-> `addon` field's autocomplete) — it's a `<repository_hash>_ha-sip-kt` style id assigned
+> `addon` field's autocomplete) — it's a `<repository_hash>_ha-sip-kt-next` style id assigned
 > by Supervisor when it adds this repository, and can't be predicted ahead of time.
 
 ### Outgoing calls
@@ -186,7 +186,7 @@ your automation:
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: dial
         number: sip:**620@fritz.box # number to call. Format depends on your SIP provider,
@@ -213,7 +213,7 @@ If there is already an outgoing call to the same number active, the request will
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: hangup
         number: sip:**620@fritz.box
@@ -227,7 +227,7 @@ data:
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: send_dtmf
         number: sip:**620@fritz.box
@@ -246,7 +246,7 @@ data:
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: transfer
         number: sip:**620@fritz.box
@@ -258,7 +258,7 @@ data:
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: bridge_audio
         number: sip:**620@fritz.box
@@ -270,7 +270,7 @@ data:
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: play_message
         number: sip:**620@fritz.box
@@ -289,7 +289,7 @@ data:
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: play_audio_file
         number: sip:**620@fritz.box
@@ -306,7 +306,7 @@ data:
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: stop_playback
         number: sip:**620@fritz.box
@@ -317,7 +317,7 @@ data:
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: start_recording
         number: sip:**620@fritz.box
@@ -332,7 +332,7 @@ data:
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: stop_recording
         number: sip:**620@fritz.box
@@ -367,7 +367,7 @@ You can also answer an incoming call from home assistant by using the `hassio.ad
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: answer
         number: "{{ trigger.json.internal_id }}" # if this is unclear, you can look that up in the logs ("Registering call with id <number>")
@@ -781,7 +781,7 @@ This will log all SIP headers for each incoming and outgoing call to help you id
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: dial
         number: sip:**620@fritz.box
@@ -816,7 +816,7 @@ data:
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: dial
         number: sip:**620@fritz.box
@@ -831,7 +831,7 @@ data:
 ```yaml
 service: hassio.addon_stdin
 data:
-    addon: 9cd97bc4_ha-sip-kt
+    addon: d3c2308f_ha-sip-kt-next
     input:
         command: dial
         number: sip:**620@fritz.box
@@ -909,10 +909,10 @@ There are two ways to get this build running against a real Home Assistant insta
 
 ### Option A — install via the add-on store (uses a pre-built image)
 
-1. Add `https://github.com/arnonym/ha-plugins-kt` as a custom add-on repository (badge above), then install
-   "ha-sip-kt" from the store.
+1. Add `https://github.com/arnonym/ha-plugins-kt-next` as a custom add-on repository (badge above), then install
+   "ha-sip-kt-next" from the store.
 2. Home Assistant Supervisor reads `ha-sip/config.json`'s `image` field
-   (`ghcr.io/arnonym/{arch}-ha-sip-kt`) and **pulls that pre-built image from the GitHub
+   (`ghcr.io/arnonym/{arch}-ha-sip-kt-next`) and **pulls that pre-built image from the GitHub
    Container Registry instead of building from source** — this is standard Supervisor
    behavior for any add-on that declares an `image`. That means the image must already
    have been built and pushed by [`.github/workflows/build-amd64.yml`](.github/workflows/build-amd64.yml) /
@@ -924,7 +924,7 @@ There are two ways to get this build running against a real Home Assistant insta
    `next` branch) or via manual `workflow_dispatch`. The image name is read from
    `config.json`'s `image` field rather than hard-coded, which is what lets the beta
    mirror reuse the same two workflow files.
-3. These test images live under `ghcr.io/arnonym/{arch}-ha-sip-kt` — completely separate
+3. These test images live under `ghcr.io/arnonym/{arch}-ha-sip-kt-next` — completely separate
    from the production `agellhaus/{arch}-ha-sip` Docker Hub images used by the Python
    add-on, so testing this port can never overwrite what existing users are running.
 
@@ -941,12 +941,12 @@ If you'd rather Supervisor build the image itself from this checkout (no registr
 required, and you always get exactly what's in your working tree):
 
 1. Copy (or symlink) the `ha-sip/` directory into Home Assistant's `/addons/local/`
-   folder (e.g. via the Samba or SSH/Terminal add-on) — as `/addons/local/ha-sip-kt`.
-2. Remove the `"image": "ghcr.io/arnonym/{arch}-ha-sip-kt",` line from the copy's
+   folder (e.g. via the Samba or SSH/Terminal add-on) — as `/addons/local/ha-sip-kt-next`.
+2. Remove the `"image": "ghcr.io/arnonym/{arch}-ha-sip-kt-next",` line from the copy's
    `config.json`. As long as `image` is set, Supervisor always pulls from the registry
    instead of building — removing it is what makes Supervisor build locally from the
    `Dockerfile` in that folder instead.
-3. In the Supervisor add-on store, find "ha-sip-kt" under "Local add-ons" and install
+3. In the Supervisor add-on store, find "ha-sip-kt-next" under "Local add-ons" and install
    it — this triggers an on-device build (multi-stage: pjproject + Java SWIG bindings,
    then the Kotlin app, then the runtime image), which will take a while the first
    time.

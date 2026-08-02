@@ -1,5 +1,5 @@
 {
-    "name": "Home Assistant addons by Arne Gellhaus (ha-sip Kotlin port, testing)",
-    "url": "https://github.com/arnonym/ha-plugins-kt",
+    "name": "Home Assistant addons by Arne Gellhaus (ha-sip Kotlin port, beta)",
+    "url": "https://github.com/arnonym/ha-plugins-kt-next",
     "maintainer": "Arne Gellhaus"
 }

@@ -1,14 +1,14 @@
 {
-    "name": "ha-sip-kt",
+    "name": "ha-sip-kt-next",
     "version": "10.0-alpha3",
-    "slug": "ha-sip-kt",
-    "url": "https://github.com/arnonym/ha-plugins-kt",
-    "description": "Home-Assistant SIP Gateway (Kotlin/JVM port, for testing)",
+    "slug": "ha-sip-kt-next",
+    "url": "https://github.com/arnonym/ha-plugins-kt-next",
+    "description": "Home-Assistant SIP Gateway (Kotlin/JVM port, beta version)",
     "arch": [
         "aarch64",
         "amd64"
     ],
-    "image": "ghcr.io/arnonym/{arch}-ha-sip-kt",
+    "image": "ghcr.io/arnonym/{arch}-ha-sip-kt-next",
     "init": "false",
     "startup": "application",
     "boot": "auto",
